@@ -1,0 +1,45 @@
+title: 智能工牌系统测试用例
+sheet_name: 测试用例
+input_dir: requirements
+rules_file: rules/generic_testcase_rules.md
+field_mapping_file: config/field_mapping.yaml
+output_file: output/runtime/testcases_OVO-RPT.xlsx
+
+# 测试类型配置（支持：功能 / 性能 / 安全）
+# 单选格式：enabled: [功能]
+# 多选格式：enabled: [功能, 性能, 安全]
+# default 必须是 enabled 中的一个值
+testcase_types:
+  enabled: [功能]
+  default: 功能
+
+defaults:
+  优先级: P2
+  测试类型: 功能
+  系统名称: 智能工牌系统
+  业务点: 功能测试
+  角色: 所有用户
+  测试账号: QA
+  覆盖大区: 全区
+  用例等级: "Medium: P3"
+
+# 大模型分析配置（兼容 OpenAI 接口）
+# 说明：
+# - provider: 仅做标识，当前脚本按 OpenAI 兼容协议调用
+# - base_url: 通义千问兼容模式地址，脚本会拼接 /chat/completions
+# - model: 当前使用 qwen3-max（旗舰档，适合更复杂的需求分析与测试点生成；成本和时延会高于 qwen-plus）
+# - api_key_env: API Key 的环境变量名，不把 key 明文写入仓库
+# - api_key_file: 可选，本地 key 文件路径（建议配合 .gitignore；低于环境变量与项目根 .env 优先级）
+llm:
+  provider: openai_compatible
+  base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+  model: qwen3-max
+  api_key_env: DASHSCOPE_API_KEY
+  # api_key_file: config/local_api_key.txt
+  prompt_optimizer:
+    enabled: true
+    model: qwen3.5-plus
+    # base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    temperature: 0.2
+    timeout_sec: 120
+    retry_on_timeout: 1

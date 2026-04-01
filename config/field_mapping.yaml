@@ -1,0 +1,56 @@
+# 字段映射配置（可直接维护）
+# 用途：改列名、改列顺序、改字段来源时，无需改 Python 代码。
+
+# Excel 列顺序（当前按“智能工牌系统”测试用例字段）
+fields_order:
+  - case_id
+  - system_name
+  - module
+  - submodule
+  - biz_point
+  - role
+  - test_account
+  - region
+  - case_level
+  - precondition
+  - biz_rule_point
+  - steps
+  - expected
+  - test_result
+  - remark
+
+# 每个字段在 Excel 中显示的列名（你只改这里即可改列名）
+field_headers:
+  case_id: 用例编号
+  system_name: 系统名称
+  module: 功能模块
+  submodule: 子模块
+  biz_point: 业务点
+  role: 角色
+  test_account: 测试账号
+  region: 覆盖大区
+  case_level: 用例等级
+  precondition: 前置条件
+  biz_rule_point: 业务规则验证点
+  steps: 测试步骤
+  expected: 预期结果
+  test_result: 测试结果
+  remark: 备注
+
+# 字段来源映射：左侧是字段键，右侧是脚本内部数据键
+field_source:
+  case_id: case_id
+  system_name: system_name
+  module: module
+  submodule: submodule
+  biz_point: biz_point
+  role: role
+  test_account: test_account
+  region: region
+  case_level: case_level
+  precondition: precondition
+  biz_rule_point: biz_rule_point
+  steps: steps
+  expected: expected
+  test_result: test_result
+  remark: remark

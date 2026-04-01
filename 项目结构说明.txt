@@ -1,0 +1,58 @@
+TestCase 项目结构与文件作用说明（更新版）
+
+一、项目目标
+本项目用于将需求资料转为测试用例，支持两条主链路：
+1) 规则驱动（非 LLM）：Markdown/PDF -> Excel
+2) LLM 生成（通义兼容接口）：需求文档 + 图片 + 提示词 -> JSON + Excel
+
+二、目录说明
+1) config/
+- testcase_config.yaml：主配置（模型地址、模型名、key 环境变量、默认字段等）
+- field_mapping.yaml：Excel 列顺序、列名、字段映射
+
+2) requirements/
+- 放需求输入与使用说明
+- README.md：需求编写规范与 Web/CLI 用法
+
+3) rules/
+- generic_testcase_rules.md：通用测试规则（规则链路与提示词模板都会复用）
+
+4) templates/
+- requirement_template.md：需求模板
+- llm_prompts/：各 usecase 提示词模板与说明
+
+5) scripts/
+- generate_testcases.py：规则驱动生成器（非 LLM）
+- generate_testcases_with_llm.py：LLM 生成器（CLI）
+- testcase_web_app.py：需求上传 Web 面板（8788）
+- excel_to_csv_merge.py：Excel 合并转 CSV 核心逻辑
+- excel_to_csv_gui.py / excel_to_csv_web.py / excel_to_csv_native.py：CSV 工具的三个入口
+
+6) output/
+- output/examples/：示例输出（用于演示、交接、回归对照）
+- output/runtime/：日常运行输出（JSON / Excel / CSV / 日志等，可定期清理）
+- 两个目录均保留 .gitkeep 以维持结构
+
+7) 启动器（项目根目录）
+- 启动需求转用例Web面板.command
+- 启动Excel转CSV面板_v2.command
+- 启动Excel转CSV原生版.command
+
+说明：旧入口 `启动Excel转CSV面板.command` 已移除，避免与 v2 重复导致选择困惑。
+
+三、推荐使用路径
+1) 需求转用例（推荐）
+- 双击：启动需求转用例Web面板.command
+- 或命令：python3 scripts/testcase_web_app.py
+
+2) 批处理（CLI）
+- python3 scripts/generate_testcases_with_llm.py --usecase ...
+
+3) 不用 LLM 的稳定输出
+- python3 scripts/generate_testcases.py
+
+四、维护建议
+1) 改列名/列顺序：优先改 config/field_mapping.yaml
+2) 改模型与 key：改 config/testcase_config.yaml
+3) 改场景生成策略：改 templates/llm_prompts/*.prompt.txt
+4) 运行产物优先落在 output/runtime/，示例样本固定放 output/examples/
