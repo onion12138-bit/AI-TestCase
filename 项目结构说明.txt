@@ -11,8 +11,9 @@ TestCase 项目结构与文件作用说明（更新版）
 - field_mapping.yaml：Excel 列顺序、列名、字段映射
 
 2) requirements/
-- 放需求输入与使用说明
 - README.md：需求编写规范与 Web/CLI 用法
+- templates/：可提交 Git 的 Markdown 模板与写法示例（无公司资料）
+- local/：本机需求与附件（默认 input_dir，.gitignore 不入库）
 
 3) rules/
 - generic_testcase_rules.md：通用测试规则（规则链路与提示词模板都会复用）

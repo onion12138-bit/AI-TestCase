@@ -19,10 +19,10 @@
 
 ## 对应需求摘要
 
-- `requirements/L2L3_分车型页面功能.md`
-- `requirements/L2L3_分车型报表导出.md`
-- `requirements/L2L3_车型聚合页面功能.md`
-- `requirements/L2L3_车型聚合报表导出.md`（含「补充测试点」，生成聚合补充用例时优先用此文件）
+- `requirements/local/L2L3_分车型页面功能.md`
+- `requirements/local/L2L3_分车型报表导出.md`
+- `requirements/local/L2L3_车型聚合页面功能.md`
+- `requirements/local/L2L3_车型聚合报表导出.md`（含「补充测试点」，生成聚合补充用例时优先用此文件）
 
 ## 推荐调用方式
 
@@ -31,7 +31,7 @@
 ```bash
 .venv/bin/python scripts/generate_testcases_with_llm.py \
   --usecase l2l3_page_function \
-  --input-paths "requirements/L2L3_分车型页面功能.md" \
+  --input-paths "requirements/local/L2L3_分车型页面功能.md" \
   --output-json output/runtime/l2l3_page_function.json \
   --output-excel output/runtime/l2l3_page_function.xlsx
 ```
@@ -41,7 +41,7 @@
 ```bash
 .venv/bin/python scripts/generate_testcases_with_llm.py \
   --usecase l2l3_agg \
-  --input-paths "requirements/L2L3_车型聚合报表导出.md" \
+  --input-paths "requirements/local/L2L3_车型聚合报表导出.md" \
   --output-json output/runtime/l2l3_agg.json \
   --output-excel output/runtime/l2l3_agg.xlsx
 ```

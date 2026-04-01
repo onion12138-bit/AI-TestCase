@@ -6,7 +6,7 @@
 
 - `generate_testcases.py`
   - 规则驱动（非 LLM）生成器。
-  - 读取 `requirements/` 文档 + `rules/generic_testcase_rules.md`，输出 Excel。
+  - 读取 `requirements/local/`（或配置中的 `input_dir`）文档 + `rules/generic_testcase_rules.md`，输出 Excel。
   - 适合对稳定格式需求做批量、可重复生成。
 
 - `generate_testcases_with_llm.py`

@@ -1,6 +1,6 @@
 title: 智能工牌系统测试用例
 sheet_name: 测试用例
-input_dir: requirements
+input_dir: requirements/local
 rules_file: rules/generic_testcase_rules.md
 field_mapping_file: config/field_mapping.yaml
 output_file: output/runtime/testcases_OVO-RPT.xlsx

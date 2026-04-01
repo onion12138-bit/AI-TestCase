@@ -9,7 +9,9 @@
 ## 目录结构
 
 - `config/`：项目配置与字段映射
-- `requirements/`：需求输入与使用说明
+- `requirements/README.md`：需求写法说明
+- `requirements/templates/`：可提交的 Markdown 模板（无公司资料）
+- `requirements/local/`：本机需求与附件（**不入库**，见 `.gitignore`）
 - `rules/`：通用测试规则
 - `templates/`：LLM 提示词与需求模板
 - `scripts/`：核心脚本与本地工具
@@ -44,8 +46,8 @@ python3 scripts/testcase_web_app.py
 
 ```bash
 python3 scripts/generate_testcases_with_llm.py --usecase new_energy_ai_badge \
-  --input-paths "requirements/新能源_AI铭牌_需求摘要.md" "requirements/新能源.pdf" \
-  --image-paths "requirements/新能源展厅门店数据进 AI 铭牌系统测试思路.png" \
+  --input-paths "requirements/local/新能源_AI铭牌_需求摘要.md" "requirements/local/新能源.pdf" \
+  --image-paths "requirements/local/新能源展厅门店数据进 AI 铭牌系统测试思路.png" \
   --output-json output/runtime/new_energy_ai_badge.json \
   --output-excel output/runtime/new_energy_ai_badge.xlsx
 ```
